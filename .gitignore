@@ -1,0 +1,13 @@
+# Output of `fdroid update`, and the APKs it indexes. No APK is committed.
+/repo/
+/archive/
+/tmp/
+/stats/
+/_site/
+__pycache__/
+
+# Keys and local secrets.
+*.p12
+*.jks
+*.keystore
+*.apk
