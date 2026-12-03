@@ -1,6 +1,6 @@
 # Matrix Axon F-Droid repository
 
-The F-Droid repository for the Android build of [Axon](https://github.com/matrix-axon/matrix-axon), served at `https://fdroid.matrixaxon.org/repo`.
+The F-Droid repository for the Android build of [Axon](https://github.com/matrix-axon/matrix-axon), served at `https://fdroid.matrixaxon.org/fdroid/repo`.
 The design is [ADR 0146](https://github.com/matrix-axon/matrix-axon/blob/main/docs/adr/0146-self-hosted-f-droid-repository.md).
 
 ## How it publishes

@@ -42,7 +42,8 @@ fi
 
 python3 scripts/releases.py check-index --index repo/index-v2.json --record "$record"
 
+# Served under /fdroid/repo, the path clients and fdroid.link expect.
 rm -rf _site
-mkdir -p _site
-cp -R repo _site/repo
+mkdir -p _site/fdroid
+cp -R repo _site/fdroid/repo
 sed "s/@FINGERPRINT@/$want/g" site/index.html >_site/index.html
