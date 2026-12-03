@@ -1,7 +1,7 @@
 ---
 # The repository's `fdroid` configuration, without its secrets (ADR 0146). The
 # index key and its password come from the environment; see README.md.
-repo_url: https://fdroid.matrixaxon.org/repo
+repo_url: https://fdroid.matrixaxon.org/fdroid/repo
 repo_name: Matrix Axon
 repo_description: >-
   Axon for Android, published by the Matrix Axon project: the same APK that is
