@@ -1,0 +1,15 @@
+Categories:
+  - Internet
+License: Apache-2.0
+AuthorName: Matrix Axon
+WebSite: https://matrixaxon.org/
+SourceCode: https://github.com/matrix-axon/matrix-axon
+IssueTracker: https://github.com/matrix-axon/matrix-axon/issues
+Changelog: https://github.com/matrix-axon/matrix-axon/releases
+
+AutoName: Axon
+
+# The distribution key (ADR 0146, decision 2). `fdroid update` leaves out an APK
+# signed by anything else.
+AllowedAPKSigningKeys:
+  - a876c2356563fcdd40e82ffacbf04524dbab48f0e0ce74ae9af1a9e0c68ffa15

@@ -1,0 +1,55 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Test the release helper
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - run: python3 -m unittest discover -s scripts -v
+
+  # What publishing does, short of deploying, with a key made for the run: the
+  # locked fdroidserver, the real releases, and the checks. No secret.
+  rehearse:
+    name: Rehearse the index
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install fdroidserver
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Fetch and check the APKs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/releases.py fetch --repo-dir repo --record "$RUNNER_TEMP/published.json"
+
+      - name: Build and check the index with a throwaway key
+        env:
+          INDEX_KEYSTORE: ${{ runner.temp }}/rehearsal.p12
+          INDEX_KEYSTORE_PASSWORD: rehearsal-only
+        run: |
+          keytool -genkeypair -keystore "$INDEX_KEYSTORE" -storetype PKCS12 \
+            -storepass "$INDEX_KEYSTORE_PASSWORD" -alias axon-fdroid -keyalg RSA -keysize 4096 \
+            -validity 2 -dname 'CN=axon-fdroid rehearsal'
+          keytool -exportcert -keystore "$INDEX_KEYSTORE" -storepass "$INDEX_KEYSTORE_PASSWORD" \
+            -alias axon-fdroid | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/fingerprint"
+          scripts/build-index.sh "$RUNNER_TEMP/published.json" "$RUNNER_TEMP/fingerprint"

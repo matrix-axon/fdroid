@@ -1,0 +1,7 @@
+Axon is a self-hosted personal agent for Matrix, the open messaging protocol. An Axon server you run keeps your account synced, decrypted and searchable, and this app is a client for it.
+
+You need an Axon server to use it. See https://matrixaxon.org/ for how to set one up.
+
+Push notifications go through Firebase Cloud Messaging.
+
+This is an arm64 build. A device can hold either this app or the Google Play version, not both: they are signed with different keys.
