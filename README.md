@@ -39,19 +39,23 @@ Done once.
    It writes `keystore.p12`, and a `config.yml` holding the generated password as `keystorepass`.
    Back both up.
 
-2. **Commit the key's fingerprint** as `index-key.sha256`:
+2. **Commit the key's fingerprint** as `index-key.sha256`, from your clone of this repository:
 
    ```sh
-   keytool -exportcert -keystore ~/axon-fdroid-index-key/keystore.p12 -alias axon-fdroid |
-     sha256sum | cut -d' ' -f1 > index-key.sha256
+   keytool -exportcert -keystore ~/axon-fdroid-index-key/keystore.p12 -alias axon-fdroid -file index-key.cer &&
+     sha256sum index-key.cer | cut -d' ' -f1 > index-key.sha256
+   rm -f index-key.cer
    ```
 
-3. **Create the `index-signing` environment** (Settings > Environments), limited to the `main` branch, and give it two secrets:
+   Do not pipe `keytool` straight into `sha256sum`: it prints its errors on standard output, so a mistyped password yields a fingerprint of the error message.
+
+3. **Create the `index-signing` environment** (Settings > Environments), limited to the `main` branch, and give it two secrets.
+   The password is read from `config.yml`, so it is neither typed nor shown:
 
    ```sh
    set_secret() { gh secret set "$1" --repo matrix-axon/fdroid --env index-signing; }
    base64 < ~/axon-fdroid-index-key/keystore.p12 | set_secret INDEX_KEYSTORE
-   set_secret INDEX_KEYSTORE_PASSWORD   # prompts
+   sed -n 's/^keystorepass: *//p' ~/axon-fdroid-index-key/config.yml | tr -d '\n' | set_secret INDEX_KEYSTORE_PASSWORD
    ```
 
 4. **Turn on Pages** (Settings > Pages) with GitHub Actions as the source and `fdroid.matrixaxon.org` as the custom domain, and enforce HTTPS.
