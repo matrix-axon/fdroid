@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v0.3.0",
+    "assetId": 838887276,
+    "assetUpdated": "2026-12-06T00:51:22Z",
+    "versionCode": 3000,
+    "sha256": "ffaf7f24c6d21fe62361e947b6e2c0ce3854e49c82b0fb395af91c97e8560ea1"
+  },
+  {
     "tag": "v0.2.4",
     "assetId": 828318962,
     "assetUpdated": "2026-12-03T17:45:27Z",
