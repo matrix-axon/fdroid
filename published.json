@@ -1,5 +1,12 @@
 [
   {
+    "tag": "v0.3.13",
+    "assetId": 913159266,
+    "assetUpdated": "2026-12-21T00:11:40Z",
+    "versionCode": 3013,
+    "sha256": "bcb6f2b0199a1c0097d7b85f79e336fe71a5bceb4dcfcae937bf6d9ae5fb67c7"
+  },
+  {
     "tag": "v0.3.12",
     "assetId": 906040497,
     "assetUpdated": "2026-12-19T13:10:50Z",
@@ -12,12 +19,5 @@
     "assetUpdated": "2026-12-18T21:17:32Z",
     "versionCode": 3011,
     "sha256": "7f4225a286fd710d32be8ca9f0cb0ca3c1e3241071e4ce143f6bd134d18778e8"
-  },
-  {
-    "tag": "v0.3.10",
-    "assetId": 897547366,
-    "assetUpdated": "2026-12-17T19:52:19Z",
-    "versionCode": 3010,
-    "sha256": "5c1fcde80ee4d890c54dc9a6219bb1eb6ffee749f2efc24bb718c47a0db48195"
   }
 ]
